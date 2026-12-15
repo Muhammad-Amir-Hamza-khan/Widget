@@ -1,0 +1,32 @@
+appId: dev.dreamdesk.app
+productName: DreamDesk
+copyright: Copyright © 2026 DreamDesk Contributors
+directories:
+  output: release
+  buildResources: public
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - public/**/*
+  - native/windows/desktop-host/build/Release/*.node
+  - package.json
+win:
+  icon: public/icons/icon.png
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  artifactName: DreamDesk-${version}-win-${arch}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  deleteAppDataOnUninstall: false
+  shortcutName: DreamDesk
+portable:
+  artifactName: DreamDesk-${version}-portable-${arch}.exe

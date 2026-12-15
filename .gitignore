@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-electron/
+release/
+native/windows/desktop-host/build/
+.env
+.env.local
+*.log
+.DS_Store
+Thumbs.db
