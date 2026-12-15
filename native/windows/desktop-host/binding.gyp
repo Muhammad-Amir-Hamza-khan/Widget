@@ -5,7 +5,7 @@
       "sources": ["desktop_host.cc"],
       "conditions": [
         ["OS=='win'", {
-          "libraries": ["-luser32.lib"]
+          "libraries": ["user32.lib"]
         }]
       ]
     }

@@ -3,16 +3,16 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "main": "dist-electron/main.js",
+  "main": "dist-electron/electron/main.js",
   "scripts": {
     "dev": "tsx server.ts",
     "start": "tsx server.ts",
     "build": "vite build",
     "lint": "tsc --noEmit",
     "test": "vitest run",
-    "electron:compile": "tsc -p tsconfig.electron.json",
-    "electron:dev": "tsc -p tsconfig.electron.json && electron .",
-    "electron:build": "vite build && tsc -p tsconfig.electron.json && electron-builder",
+    "electron:compile": "tsc -p tsconfig.electron.json && node -e \"require('fs').writeFileSync('dist-electron/package.json', JSON.stringify({type:'commonjs'}))\"",
+    "electron:dev": "npm run electron:compile && electron .",
+    "electron:build": "vite build && npm run electron:compile && electron-builder",
     "build:native": "node scripts/build-native.mjs"
   },
   "dependencies": {

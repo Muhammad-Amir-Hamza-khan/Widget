@@ -10,6 +10,8 @@ files:
   - public/**/*
   - native/windows/desktop-host/build/Release/*.node
   - package.json
+asarUnpack:
+  - native/**/*.node
 win:
   icon: public/icons/icon.png
   target:

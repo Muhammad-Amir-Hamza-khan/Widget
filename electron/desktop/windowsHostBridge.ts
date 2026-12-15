@@ -14,12 +14,18 @@ export class WindowsDesktopHostBridge {
 
   constructor() {
     if (process.platform === 'win32') {
-      try {
-        const addonPath = path.resolve(process.cwd(), 'native/windows/desktop-host/build/Release/dreamdesk_host.node');
-        // eslint-disable-next-line @typescript-eslint/no-require-imports
-        this.addon = require(addonPath) as NativeDesktopHostAddon;
-      } catch {
-        this.addon = null;
+      const candidates = [
+        path.resolve(__dirname, '../../../native/windows/desktop-host/build/Release/dreamdesk_host.node'),
+        path.resolve(process.cwd(), 'native/windows/desktop-host/build/Release/dreamdesk_host.node'),
+      ];
+      for (const candidate of candidates) {
+        try {
+          // eslint-disable-next-line @typescript-eslint/no-require-imports
+          this.addon = require(candidate) as NativeDesktopHostAddon;
+          break;
+        } catch {
+          this.addon = null;
+        }
       }
     }
   }
