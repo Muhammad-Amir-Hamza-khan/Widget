@@ -217,11 +217,18 @@ if (!gotSingleInstanceLock) {
     }
   });
 
-  void app.whenReady().then(() => {
+  void app.whenReady().then(async () => {
     registerIpcHandlers();
+    const initialConfig = await loadPersistentConfig();
+    try {
+      app.setLoginItemSettings({ openAtLogin: Boolean(initialConfig.startupWithWindows) });
+    } catch {
+      // Ignore login item registration errors outside Windows packaged builds
+    }
     widgetManager = new WidgetWindowManager(path.join(__dirname, 'preload.js'), getRendererEntryUrl());
     mainWindow = createMainSettingsWindow();
     ensureWallpaperWindows();
+    widgetManager.syncWidgets(initialConfig.widgets);
     createSystemTray();
 
     const notifyDisplays = () => {

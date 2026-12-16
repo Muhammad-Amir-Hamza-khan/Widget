@@ -84,8 +84,8 @@ export const DEFAULT_WALLPAPERS: WallpaperItem[] = [
     author: 'DreamDesk Studio',
     category: 'Rain',
     engineType: 'rainy-forest',
-    thumbnailUrl: '/src/assets/images/wallpaper_rainy_forest_1797354914675.jpg',
-    sourceUrl: '/src/assets/images/wallpaper_rainy_forest_1797354914675.jpg',
+    thumbnailUrl: './assets/wallpapers/wallpaper_rainy_forest_1797354914675.jpg',
+    sourceUrl: './assets/wallpapers/wallpaper_rainy_forest_1797354914675.jpg',
     description:
       'Default atmospheric shader: animated rain falling across glass panes, drifting fog, swaying pines, subtle lightning, and ambient rain audio.',
     resolution: '3840 × 2160',
@@ -100,8 +100,8 @@ export const DEFAULT_WALLPAPERS: WallpaperItem[] = [
     author: 'DreamDesk Archive',
     category: 'Forest',
     engineType: 'rainy-forest',
-    thumbnailUrl: '/assets/aistudio/image_9303eb8f.png',
-    sourceUrl: '/assets/aistudio/image_9303eb8f.png',
+    thumbnailUrl: './assets/aistudio/image_9303eb8f.png',
+    sourceUrl: './assets/aistudio/image_9303eb8f.png',
     description:
       'Misty mountain conifers inspired by classic Rainmeter desktop compositions with gentle fog drift and glass droplets.',
     resolution: '3840 × 2160',
@@ -116,8 +116,8 @@ export const DEFAULT_WALLPAPERS: WallpaperItem[] = [
     author: 'DreamDesk Studio',
     category: 'Minimal',
     engineType: 'rainy-forest',
-    thumbnailUrl: '/src/assets/images/wallpaper_minimal_arch_1797354915028.jpg',
-    sourceUrl: '/src/assets/images/wallpaper_minimal_arch_1797354915028.jpg',
+    thumbnailUrl: './assets/wallpapers/wallpaper_minimal_arch_1797354915028.jpg',
+    sourceUrl: './assets/wallpapers/wallpaper_minimal_arch_1797354915028.jpg',
     description:
       'Brutalist dark concrete room overlooking a rain-swept pine ridge through floor-to-ceiling wet glass.',
     resolution: '3840 × 2160',
@@ -132,8 +132,8 @@ export const DEFAULT_WALLPAPERS: WallpaperItem[] = [
     author: 'DreamDesk Studio',
     category: 'Ocean',
     engineType: 'rainy-forest',
-    thumbnailUrl: '/src/assets/images/wallpaper_ocean_storm_1797354914206.jpg',
-    sourceUrl: '/src/assets/images/wallpaper_ocean_storm_1797354914206.jpg',
+    thumbnailUrl: './assets/wallpapers/wallpaper_ocean_storm_1797354914206.jpg',
+    sourceUrl: './assets/wallpapers/wallpaper_ocean_storm_1797354914206.jpg',
     description:
       'North Atlantic basalt cliffs beneath rolling storm mist with optional window rain and coastal wind.',
     resolution: '3840 × 2160',
@@ -148,8 +148,8 @@ export const DEFAULT_WALLPAPERS: WallpaperItem[] = [
     author: 'DreamDesk Studio',
     category: 'Space',
     engineType: 'shader',
-    thumbnailUrl: '/src/assets/images/wallpaper_cosmic_nebula_1797354914160.jpg',
-    sourceUrl: '/src/assets/images/wallpaper_cosmic_nebula_1797354914160.jpg',
+    thumbnailUrl: './assets/wallpapers/wallpaper_cosmic_nebula_1797354914160.jpg',
+    sourceUrl: './assets/wallpapers/wallpaper_cosmic_nebula_1797354914160.jpg',
     description:
       'Deep interstellar dust filaments in muted champagne gold and silver over an obsidian starfield.',
     resolution: '3840 × 2160',
@@ -164,7 +164,7 @@ export const DEFAULT_WALLPAPERS: WallpaperItem[] = [
     author: 'DreamDesk Labs',
     category: 'Abstract',
     engineType: 'shader',
-    thumbnailUrl: '/src/assets/images/wallpaper_minimal_arch_1797354915028.jpg',
+    thumbnailUrl: './assets/wallpapers/wallpaper_minimal_arch_1797354915028.jpg',
     description:
       'Procedural dark canvas ripple field with low-power wave interference and subtle gold horizon shimmer.',
     resolution: 'Vector / Dynamic',
@@ -798,8 +798,19 @@ export function migrateConfig(raw: unknown): DreamDeskConfig {
   }
 
   const data = parsed.data;
+  const normalizeAssetPath = (p?: string) =>
+    p
+      ? p
+          .replace(/^\/src\/assets\/images\//, './assets/wallpapers/')
+          .replace(/^\/assets\//, './assets/')
+      : p;
+
   const mergedWallpapers = Array.isArray(input.wallpapers)
-    ? (input.wallpapers as WallpaperItem[])
+    ? (input.wallpapers as WallpaperItem[]).map((wp) => ({
+        ...wp,
+        thumbnailUrl: normalizeAssetPath(wp.thumbnailUrl) ?? wp.thumbnailUrl,
+        sourceUrl: normalizeAssetPath(wp.sourceUrl),
+      }))
     : defaults.wallpapers;
   let mergedWidgets = Array.isArray(input.widgets)
     ? (input.widgets as WidgetInstance[])

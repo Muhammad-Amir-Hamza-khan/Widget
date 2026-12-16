@@ -52,3 +52,16 @@
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(200, 183, 149, 0.4);
 }
+
+.electron-widget-drag {
+  -webkit-app-region: drag;
+}
+
+.electron-widget-drag button,
+.electron-widget-drag input,
+.electron-widget-drag select,
+.electron-widget-drag textarea,
+.electron-widget-drag a {
+  -webkit-app-region: no-drag;
+}
+

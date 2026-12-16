@@ -28,6 +28,17 @@ export function App() {
   // Support dedicated Electron child windows (#/wallpaper/:monitorId and #/widget/:id)
   const hash = typeof window !== 'undefined' ? window.location.hash : '';
 
+  // Sync initial widgets to Electron main process when main settings window mounts
+  useEffect(() => {
+    if (!hash && typeof window !== 'undefined' && window.dreamdesk?.syncWidgets) {
+      void window.dreamdesk.syncWidgets(config.widgets);
+    }
+    if (hash.startsWith('#/widget/') && typeof document !== 'undefined') {
+      document.documentElement.style.backgroundColor = 'transparent';
+      document.body.style.backgroundColor = 'transparent';
+    }
+  }, [hash]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // Poll host system telemetry
   useEffect(() => {
     let mounted = true;
@@ -73,7 +84,11 @@ export function App() {
     const widget = config.widgets.find((w) => w.id === widgetId);
     if (!widget) return null;
     return (
-      <div className="h-screen w-screen overflow-hidden bg-transparent">
+      <div
+        className={`h-screen w-screen overflow-hidden bg-transparent ${
+          widget.locked ? '' : 'electron-widget-drag'
+        }`}
+      >
         <WidgetFrame widget={{ ...widget, x: 0, y: 0 }} interactive={false} />
       </div>
     );
